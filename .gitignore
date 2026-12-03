@@ -1,0 +1,43 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local data and generated reports
+/data/raw/**
+!/data/raw/.gitkeep
+/data/processed/**
+!/data/processed/.gitkeep
+/reports/**
+!/reports/.gitkeep
+
+# Power BI binary files may contain source data or credentials.
+*.pbix
+*.pbit
+*.pbixproj
+.pbi/
+**/LocalSettings.json
+**/Cache.abf
+**/DataModelSchema
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Screenshots are reviewed and explicitly added; temporary captures stay ignored.
+*.tmp.png

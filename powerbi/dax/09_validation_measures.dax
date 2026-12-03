@@ -1,0 +1,43 @@
+-- Data-model diagnostics. Use on a dedicated QA page; do not present all as
+-- executive KPIs.
+Loads With Trips =
+CALCULATE(
+    DISTINCTCOUNT('loads'[load_id]),
+    TREATAS(VALUES('trips'[load_id]), 'loads'[load_id])
+)
+
+Loads Without Trips =
+[Total Loads] - [Loads With Trips]
+
+Trips Without Matching Load =
+COUNTROWS(
+    FILTER(
+        'trips',
+        ISBLANK(
+            LOOKUPVALUE(
+                'loads'[load_id],
+                'loads'[load_id], 'trips'[load_id]
+            )
+        )
+    )
+)
+
+Delivery Event Rows (Delivery Type) =
+CALCULATE(
+    COUNTROWS('delivery_events'),
+    'delivery_events'[event_type] = "Delivery"
+)
+
+Delivery Loads with Multiple Delivery Events =
+COUNTROWS(
+    FILTER(
+        VALUES('delivery_events'[load_id]),
+        CALCULATE(
+            COUNTROWS('delivery_events'),
+            'delivery_events'[event_type] = "Delivery"
+        ) > 1
+    )
+)
+
+-- For a monthly matrix, use Date Table[Year Month] with these diagnostics
+-- to verify filter propagation into every fact table.

@@ -1,0 +1,84 @@
+-- Delay signed from schedule: positive = late, negative = early.
+Average Delivery Delay Hours =
+AVERAGEX(
+    FILTER(
+        'delivery_events',
+        'delivery_events'[event_type] = "Delivery"
+            && NOT ISBLANK('delivery_events'[scheduled_datetime])
+            && NOT ISBLANK('delivery_events'[actual_datetime])
+    ),
+    DIVIDE(
+        DATEDIFF(
+            'delivery_events'[scheduled_datetime],
+            'delivery_events'[actual_datetime],
+            MINUTE
+        ),
+        60
+    )
+)
+
+-- Restrict to positive delays. The on_time_flag remains a separate business rule.
+Average Late Delivery Delay Hours =
+AVERAGEX(
+    FILTER(
+        'delivery_events',
+        'delivery_events'[event_type] = "Delivery"
+            && NOT ISBLANK('delivery_events'[scheduled_datetime])
+            && NOT ISBLANK('delivery_events'[actual_datetime])
+            && 'delivery_events'[actual_datetime] > 'delivery_events'[scheduled_datetime]
+    ),
+    DIVIDE(
+        DATEDIFF(
+            'delivery_events'[scheduled_datetime],
+            'delivery_events'[actual_datetime],
+            MINUTE
+        ),
+        60
+    )
+)
+
+Maximum Delivery Delay Hours =
+MAXX(
+    FILTER(
+        'delivery_events',
+        'delivery_events'[event_type] = "Delivery"
+            && NOT ISBLANK('delivery_events'[scheduled_datetime])
+            && NOT ISBLANK('delivery_events'[actual_datetime])
+    ),
+    DIVIDE(
+        DATEDIFF(
+            'delivery_events'[scheduled_datetime],
+            'delivery_events'[actual_datetime],
+            MINUTE
+        ),
+        60
+    )
+)
+
+Total Detention Minutes =
+CALCULATE(
+    SUM('delivery_events'[detention_minutes]),
+    'delivery_events'[event_type] = "Delivery"
+)
+
+Total Detention Hours =
+DIVIDE([Total Detention Minutes], 60, 0)
+
+Average Detention Minutes =
+CALCULATE(
+    AVERAGE('delivery_events'[detention_minutes]),
+    'delivery_events'[event_type] = "Delivery"
+)
+
+Deliveries with Detention =
+CALCULATE(
+    DISTINCTCOUNT('delivery_events'[load_id]),
+    'delivery_events'[event_type] = "Delivery",
+    'delivery_events'[detention_minutes] > 0
+)
+
+Detention Rate % =
+DIVIDE([Deliveries with Detention], [Total Deliveries], 0)
+
+Average Detention per Affected Delivery Minutes =
+DIVIDE([Total Detention Minutes], [Deliveries with Detention], 0)

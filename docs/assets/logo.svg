@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="180" viewBox="0 0 220 180" role="img" aria-labelledby="title desc">
+  <title id="title">Logistics Operations Analytics mark</title>
+  <desc id="desc">A stylised logistics truck travelling along a route with an analytics chart.</desc>
+  <rect x="14" y="12" width="192" height="156" rx="28" fill="#10243A"/>
+  <path d="M34 126 C62 126 72 88 101 88 S139 122 183 56" fill="none" stroke="#56CCF2" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 9"/>
+  <path d="M43 113h67v28H43z" fill="#F5F7FA"/>
+  <path d="M110 121h31l17 20h-48z" fill="#2F80ED"/>
+  <path d="M119 113h18l12 15h-30z" fill="#B9E7F7"/>
+  <circle cx="62" cy="145" r="9" fill="#10243A" stroke="#F2C94C" stroke-width="5"/>
+  <circle cx="139" cy="145" r="9" fill="#10243A" stroke="#F2C94C" stroke-width="5"/>
+  <path d="M50 64V47m21 17V37m21 27V52" stroke="#27AE60" stroke-width="8" stroke-linecap="round"/>
+  <path d="M44 75h55" stroke="#F5F7FA" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <circle cx="183" cy="56" r="8" fill="#F2C94C" stroke="#10243A" stroke-width="4"/>
+</svg>

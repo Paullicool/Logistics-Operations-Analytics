@@ -1,0 +1,48 @@
+Total Revenue =
+SUM('loads'[revenue])
+
+Total Fuel Surcharge =
+SUM('loads'[fuel_surcharge])
+
+Total Accessorial Charges =
+SUM('loads'[accessorial_charges])
+
+Revenue per Load =
+DIVIDE([Total Revenue], [Total Loads], 0)
+
+Revenue per Mile =
+DIVIDE([Total Revenue], [Total Miles], 0)
+
+Revenue per Trip =
+DIVIDE([Total Revenue], [Total Trips], 0)
+
+Total Customers =
+DISTINCTCOUNT('customers'[customer_id])
+
+Customer Revenue % =
+DIVIDE(
+    [Total Revenue],
+    CALCULATE([Total Revenue], REMOVEFILTERS('customers')),
+    0
+)
+
+Customer Revenue Rank =
+RANKX(
+    ALL('customers'[customer_name]),
+    [Total Revenue],
+    ,
+    DESC,
+    DENSE
+)
+
+Customer Load Rank =
+RANKX(
+    ALL('customers'[customer_name]),
+    [Total Loads],
+    ,
+    DESC,
+    DENSE
+)
+
+-- Do not add revenue + fuel_surcharge + accessorial_charges until the source
+-- definition confirms revenue excludes those components.

@@ -1,0 +1,22 @@
+-- These measures use the driver-month snapshot table. They are not a substitute
+-- for the trip-level facts; confirm the monthly grain and avoid double-counting.
+Driver Trips =
+SUM('driver_monthly_metrics'[trips_completed])
+
+Driver Miles =
+SUM('driver_monthly_metrics'[total_miles])
+
+Driver Revenue =
+SUM('driver_monthly_metrics'[total_revenue])
+
+Driver Fuel Gallons =
+SUM('driver_monthly_metrics'[total_fuel_gallons])
+
+Weighted Driver MPG =
+DIVIDE([Driver Miles], [Driver Fuel Gallons], 0)
+
+Average Driver Idle Hours =
+AVERAGE('driver_monthly_metrics'[average_idle_hours])
+
+Average Driver On-Time Rate =
+AVERAGE('driver_monthly_metrics'[on_time_delivery_rate])

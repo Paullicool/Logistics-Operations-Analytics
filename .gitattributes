@@ -1,0 +1,6 @@
+* text=auto
+*.dax text eol=crlf
+*.m text eol=crlf
+*.csv text eol=crlf
+*.png binary
+*.pbix binary

@@ -1,0 +1,50 @@
+-- Prefer Power Query Date.From for large models. These calculated columns
+-- are provided as DAX alternatives when the source fields are Date/Time.
+
+-- loads
+Load Date = DATEVALUE('loads'[load_date])
+
+-- trips
+Trip Date = DATEVALUE('trips'[dispatch_date])
+
+-- delivery_events: date of actual event; delivery measures filter event_type = "Delivery".
+Delivery Date = DATEVALUE('delivery_events'[actual_datetime])
+
+-- fuel_purchases
+Fuel Date = DATEVALUE('fuel_purchases'[purchase_date])
+
+-- Monthly fact tables. The source month column must already be a Date/DateTime.
+Metric Month =
+DATE(
+    YEAR('driver_monthly_metrics'[month]),
+    MONTH('driver_monthly_metrics'[month]),
+    1
+)
+
+Utilisation Month =
+DATE(
+    YEAR('truck_utilisation_metrics'[month]),
+    MONTH('truck_utilisation_metrics'[month]),
+    1
+)
+
+-- delivery_events: add Customer ID and Route ID from the unique load record.
+-- Validate loads[load_id] uniqueness before using LOOKUPVALUE.
+Customer ID =
+LOOKUPVALUE(
+    'loads'[customer_id],
+    'loads'[load_id], 'delivery_events'[load_id]
+)
+
+Route ID =
+LOOKUPVALUE(
+    'loads'[route_id],
+    'loads'[load_id], 'delivery_events'[load_id]
+)
+
+-- trips: add Route ID from the load record.
+Route ID =
+LOOKUPVALUE(
+    'loads'[route_id],
+    'loads'[load_id], 'trips'[load_id]
+)

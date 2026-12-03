@@ -1,0 +1,61 @@
+-- Core counts
+Total Loads =
+DISTINCTCOUNT('loads'[load_id])
+
+Total Trips =
+DISTINCTCOUNT('trips'[trip_id])
+
+Total Delivery Events =
+DISTINCTCOUNT('delivery_events'[event_id])
+
+-- Assumption: one load corresponds to one reportable delivery when it has
+-- an event_type = "Delivery". Validate multiple events per load before use.
+Total Deliveries =
+CALCULATE(
+    DISTINCTCOUNT('delivery_events'[load_id]),
+    'delivery_events'[event_type] = "Delivery"
+)
+
+On Time Deliveries =
+CALCULATE(
+    DISTINCTCOUNT('delivery_events'[load_id]),
+    'delivery_events'[event_type] = "Delivery",
+    'delivery_events'[on_time_flag] = TRUE()
+)
+
+Late Deliveries =
+CALCULATE(
+    DISTINCTCOUNT('delivery_events'[load_id]),
+    'delivery_events'[event_type] = "Delivery",
+    'delivery_events'[on_time_flag] = FALSE()
+)
+
+On Time Delivery % =
+DIVIDE([On Time Deliveries], [Total Deliveries], 0)
+
+Late Delivery % =
+DIVIDE([Late Deliveries], [Total Deliveries], 0)
+
+Total Miles =
+SUM('trips'[actual_distance_miles])
+
+Average Trip Distance Miles =
+AVERAGE('trips'[actual_distance_miles])
+
+Total Trip Hours =
+SUM('trips'[actual_duration_hours])
+
+Average Trip Hours =
+AVERAGE('trips'[actual_duration_hours])
+
+Average Trip Speed MPH =
+DIVIDE([Total Miles], [Total Trip Hours], 0)
+
+Total Idle Hours =
+SUM('trips'[idle_time_hours])
+
+Average Idle Hours per Trip =
+DIVIDE([Total Idle Hours], [Total Trips], 0)
+
+Idle Time % =
+DIVIDE([Total Idle Hours], [Total Trip Hours], 0)

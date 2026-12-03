@@ -1,0 +1,42 @@
+-- Fuel purchase fact: transaction-date expenditure.
+Total Fuel Gallons Purchased =
+SUM('fuel_purchases'[gallons])
+
+Total Fuel Cost =
+SUM('fuel_purchases'[total_cost])
+
+Weighted Average Fuel Price per Gallon =
+DIVIDE([Total Fuel Cost], [Total Fuel Gallons Purchased], 0)
+
+-- Trip fact: fuel used during recorded trips.
+Total Trip Fuel Used Gallons =
+SUM('trips'[fuel_gallons_used])
+
+Actual Fleet MPG =
+DIVIDE([Total Miles], [Total Trip Fuel Used Gallons], 0)
+
+Gallons per 100 Miles =
+DIVIDE([Total Trip Fuel Used Gallons] * 100, [Total Miles], 0)
+
+-- This is a period-level purchase-spend / dispatched-trip-mile proxy.
+-- Purchase dates and trip dispatch dates may not align because of inventory timing.
+Fuel Spend per Trip Mile =
+DIVIDE([Total Fuel Cost], [Total Miles], 0)
+
+Fuel Cost per Trip =
+DIVIDE([Total Fuel Cost], [Total Trips], 0)
+
+Fleet Utilisation % =
+AVERAGE('truck_utilisation_metrics'[utilization_rate])
+
+Fleet Downtime Hours =
+SUM('truck_utilisation_metrics'[downtime_hours])
+
+Fleet Maintenance Cost (Monthly Metrics) =
+SUM('truck_utilisation_metrics'[maintenance_cost])
+
+Truck Metric Trips Completed =
+SUM('truck_utilisation_metrics'[trips_completed])
+
+Truck Metric Miles =
+SUM('truck_utilisation_metrics'[total_miles])

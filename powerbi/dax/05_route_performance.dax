@@ -1,0 +1,40 @@
+Total Routes =
+DISTINCTCOUNT('routes'[route_id])
+
+Average Typical Distance Miles =
+AVERAGE('routes'[typical_distance_miles])
+
+Average Actual Distance Miles =
+AVERAGE('trips'[actual_distance_miles])
+
+Distance Variance % =
+DIVIDE(
+    [Average Actual Distance Miles] - [Average Typical Distance Miles],
+    [Average Typical Distance Miles],
+    0
+)
+
+Typical Transit Hours =
+AVERAGE('routes'[typical_transit_days]) * 24
+
+Average Actual Trip Hours =
+AVERAGE('trips'[actual_duration_hours])
+
+Transit Time Variance % =
+DIVIDE(
+    [Average Actual Trip Hours] - [Typical Transit Hours],
+    [Typical Transit Hours],
+    0
+)
+
+Trips per Load =
+DIVIDE([Total Trips], [Total Loads], 0)
+
+Average Base Rate per Mile =
+AVERAGE('routes'[base_rate_per_mile])
+
+Average Fuel Surcharge Rate =
+AVERAGE('routes'[fuel_surcharge_rate])
+
+Deliveries per 100 Miles =
+DIVIDE([Total Deliveries] * 100, [Total Miles], 0)

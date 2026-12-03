@@ -1,0 +1,69 @@
+Total Maintenance Cost =
+SUM('maintenance_records'[total_cost])
+
+Maintenance Events =
+DISTINCTCOUNT('maintenance_records'[id])
+
+Average Maintenance Cost =
+DIVIDE([Total Maintenance Cost], [Maintenance Events], 0)
+
+Maintenance Downtime Hours =
+SUM('maintenance_records'[downtime_hours])
+
+Maintenance Cost per Mile (Period Proxy) =
+DIVIDE([Total Maintenance Cost], [Total Miles], 0)
+
+Maintenance Events per 1000 Miles =
+DIVIDE([Maintenance Events] * 1000, [Total Miles], 0)
+
+Downtime Hours per 1000 Miles =
+DIVIDE([Maintenance Downtime Hours] * 1000, [Total Miles], 0)
+
+Total Safety Incidents =
+DISTINCTCOUNT('safety_incidents'[incident_id])
+
+Preventable Incidents =
+CALCULATE(
+    [Total Safety Incidents],
+    'safety_incidents'[preventable_flag] = TRUE()
+)
+
+At Fault Incidents =
+CALCULATE(
+    [Total Safety Incidents],
+    'safety_incidents'[at_fault_flag] = TRUE()
+)
+
+Injury Incidents =
+CALCULATE(
+    [Total Safety Incidents],
+    'safety_incidents'[injury_flag] = TRUE()
+)
+
+Incidents per 1000 Trips =
+DIVIDE([Total Safety Incidents] * 1000, [Total Trips], 0)
+
+Preventable Incident % =
+DIVIDE([Preventable Incidents], [Total Safety Incidents], 0)
+
+At Fault Incident % =
+DIVIDE([At Fault Incidents], [Total Safety Incidents], 0)
+
+Injury Incident % =
+DIVIDE([Injury Incidents], [Total Safety Incidents], 0)
+
+Vehicle Damage Cost =
+SUM('safety_incidents'[vehicle_damage_cost])
+
+Cargo Damage Cost =
+SUM('safety_incidents'[cargo_damage_cost])
+
+Total Claim Amount =
+SUM('safety_incidents'[claim_amount])
+
+Safety Cost per Trip =
+DIVIDE(
+    [Vehicle Damage Cost] + [Cargo Damage Cost] + [Total Claim Amount],
+    [Total Trips],
+    0
+)

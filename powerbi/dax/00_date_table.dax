@@ -1,0 +1,21 @@
+-- Create with Modeling > New table.
+-- Adjust the start/end dates if source data falls outside this range.
+Date Table =
+ADDCOLUMNS(
+    CALENDAR(DATE(2020, 1, 1), DATE(2030, 12, 31)),
+    "Year", YEAR([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "Month Number", MONTH([Date]),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "Year Month", FORMAT([Date], "YYYY-MM"),
+    "Year Month Sort", YEAR([Date]) * 100 + MONTH([Date]),
+    "Day", DAY([Date]),
+    "Day Name", FORMAT([Date], "DDD"),
+    "Day of Week Number", WEEKDAY([Date], 2)
+)
+
+-- After creation:
+-- 1. Mark as date table using [Date].
+-- 2. Set [Date] data type to Date and summarization to Don't summarize.
+-- 3. Sort [Month] by [Month Number].
+-- 4. Sort [Year Month] by [Year Month Sort].

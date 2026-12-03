@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this project, cite the repository and its release version."
+title: "Logistics Operations Analytics"
+version: 1.0.0
+date-released: 2026-10-30
+type: software
+abstract: >-
+  A Power BI and Python project for logistics delivery, route, fleet,
+  fuel, maintenance, driver and safety analytics.
+license: MIT
