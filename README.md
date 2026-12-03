@@ -6,7 +6,7 @@
     <img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-reporting-F2C811?logo=powerbi&logoColor=111111" />
     <img alt="DAX" src="https://img.shields.io/badge/DAX-measures-5B8DEF" />
     <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" />
-    <img alt="Tests" src="https://img.shields.io/badge/quality-checks-included-2E8B57" />
+    <img alt="Tests" src="https://img.shields.io/badge/quality-checks_included-2E8B57" />
     <img alt="License" src="https://img.shields.io/badge/license-MIT-64748b.svg" />
   </p>
   <p><em>A portfolio-ready analytics project for understanding delivery service, route performance, fleet productivity, fuel expenditure, maintenance and driver safety.</em></p>
